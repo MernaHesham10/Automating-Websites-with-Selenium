@@ -27,8 +27,21 @@ public class TestcaseDay3 {
     static String btnXpath = String.format(addToCartBtnXpath, itemName);
 
     //Variables
-    WebDriver driver = new ChromeDriver();
+    WebDriver driver;
     String URL = "https://www.google.com/";
+
+    @BeforeMethod
+    public void setUp() {
+        driver = new ChromeDriver();
+    }
+
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+            driver = null;
+        }
+    }
 
     //Locators
     String websiteURL = "https://www.saucedemo.com/";
@@ -76,7 +89,6 @@ public class TestcaseDay3 {
 
         Assert.assertEquals(inventoryItems.size(), 6, "Inventory Items Number not Equal to 6");
 
-        driver.quit();
     }
 
 
@@ -147,8 +159,6 @@ public class TestcaseDay3 {
             System.out.println("Item cannot Found in Cart Page");
         }*/
 
-        // Close the browser
-        driver.quit();
     }
 
 }
